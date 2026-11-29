@@ -137,10 +137,16 @@ function renderRepos(target, repos) {
 function monthLabels(weeks) {
   const labels = [];
   let previous = "";
-  weeks.forEach(function (week) {
+  let lastLabelIndex = -99;
+  weeks.forEach(function (week, index) {
     const date = new Date(week[0].date + "T00:00:00Z");
     const month = date.toLocaleString("en-US", { month: "short", timeZone: "UTC" });
-    labels.push(month === previous ? "" : month);
+    if (month !== previous && index - lastLabelIndex >= 4) {
+      labels.push(month);
+      lastLabelIndex = index;
+    } else {
+      labels.push("");
+    }
     previous = month;
   });
   return labels;
