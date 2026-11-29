@@ -1,0 +1,7 @@
+services:
+  about-me:
+    image: ghcr.io/aboy-lm/about-me:latest
+    container_name: about-me
+    ports:
+      - "3001:80"
+    restart: unless-stopped
