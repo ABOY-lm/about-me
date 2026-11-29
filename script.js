@@ -218,20 +218,28 @@ async function runCommand(raw) {
     return;
   }
   if (command === "repos") {
-    output.appendChild(el("p", "muted", "loading …"));
+    const result = el("div", "result");
+    output.appendChild(result);
+    result.appendChild(el("p", "muted", "loading …"));
     try {
-      renderRepos(output, await loadRepos());
+      clearState(result);
+      renderRepos(result, await loadRepos());
     } catch (error) {
-      showError(output, "Could not load repos: " + error.message);
+      clearState(result);
+      showError(result, "Could not load repos: " + error.message);
     }
     return;
   }
   if (command === "contributions") {
-    output.appendChild(el("p", "muted", "loading …"));
+    const result = el("div", "result");
+    output.appendChild(result);
+    result.appendChild(el("p", "muted", "loading …"));
     try {
-      renderContributions(output, await loadContributions());
+      clearState(result);
+      renderContributions(result, await loadContributions());
     } catch (error) {
-      showError(output, "Could not load contributions: " + error.message);
+      clearState(result);
+      showError(result, "Could not load contributions: " + error.message);
     }
     return;
   }
@@ -268,3 +276,4 @@ input.addEventListener("keydown", function (event) {
 });
 
 runCommand("whoami");
+input.focus();

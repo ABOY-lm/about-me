@@ -3,48 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="About me — ABOY (@ABOY-lm). Developer for smart home, 3D printing, AI agents and cross-platform apps. Still in school.(👎)">
+  <meta name="description" content="About me — ABOY (@ABOY-lm). Developer for smart home, 3D printing, AI agents and cross-platform apps.">
   <title>ABOY — about me</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="terminal" id="about-me">
-    <header class="hero">
+  <div class="layout">
+    <div class="terminal" id="about-me">
+      <nav class="commands" id="command-chips" aria-label="Commands">
+        <button type="button" data-command="whoami">whoami</button>
+        <button type="button" data-command="bio">cat bio.txt</button>
+        <button type="button" data-command="interests">ls interests/</button>
+        <button type="button" data-command="repos">ls repos/</button>
+        <button type="button" data-command="contributions">cat contributions.txt</button>
+        <button type="button" data-command="links">cat links</button>
+        <button type="button" data-command="help">help</button>
+        <button type="button" data-command="clear">clear</button>
+      </nav>
+
+      <div class="prompt-line">
+        <label for="command-input"><span class="user">visitor@about-me</span>:~$</label>
+        <input id="command-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a command and press Enter">
+        <span class="cursor" aria-hidden="true">▊</span>
+      </div>
+
+      <main id="output" class="output" aria-live="polite">
+        <p class="muted">Type <code>help</code> to list the available commands.</p>
+      </main>
+
+      <footer>
+        <p class="muted">Made with ☕ &amp; AI · <a href="https://github.com/ABOY-lm" target="_blank" rel="noopener noreferrer">github.com/ABOY-lm</a></p>
+      </footer>
+    </div>
+
+    <aside class="about-card" aria-label="About me">
+      <p class="eyebrow">// about me</p>
       <div class="avatar">
         <img src="https://avatars.githubusercontent.com/u/141421787?v=4" alt="ABOY" onerror="this.hidden=true;document.getElementById('avatar-fallback').hidden=false">
         <span id="avatar-fallback" class="avatar-fallback" hidden>AB</span>
       </div>
-      <div class="hero-text">
-        <p class="prompt"><span class="user">visitor@about-me</span>:~$ <span class="cmd">whoami</span></p>
-        <h1>ABOY</h1>
-        <p class="muted">@ABOY-lm · developer · self-hosted everything</p>
-      </div>
-    </header>
-
-    <nav class="commands" id="command-chips" aria-label="Commands">
-      <button type="button" data-command="whoami">whoami</button>
-      <button type="button" data-command="bio">cat bio.txt</button>
-      <button type="button" data-command="interests">ls interests/</button>
-      <button type="button" data-command="repos">ls repos/</button>
-      <button type="button" data-command="contributions">cat contributions.txt</button>
-      <button type="button" data-command="links">cat links</button>
-      <button type="button" data-command="help">help</button>
-      <button type="button" data-command="clear">clear</button>
-    </nav>
-
-    <div class="prompt-line">
-      <label for="command-input"><span class="user">visitor@about-me</span>:~$</label>
-      <input id="command-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a command, or pick one above">
-      <span class="cursor" aria-hidden="true">▊</span>
-    </div>
-
-    <main id="output" class="output" aria-live="polite">
-      <p class="muted">Type <code>help</code> to list the available commands.</p>
-    </main>
-
-    <footer>
-      <p class="muted">Made with ☕ &amp; AI · <a href="https://github.com/ABOY-lm" target="_blank" rel="noopener noreferrer">github.com/ABOY-lm</a></p>
-    </footer>
+      <h1>ABOY</h1>
+      <p class="muted">@ABOY-lm · developer · self-hosted everything</p>
+      <p>I build software and small systems for everyday life — dashboards for the home, apps for the phone, tools that take work off my plate. Mostly self-hosted, always with a love for tinkering.</p>
+      <p class="hint">Run a command on the left. <code>help</code> lists them all.</p>
+    </aside>
   </div>
 
   <template id="tpl-whoami">

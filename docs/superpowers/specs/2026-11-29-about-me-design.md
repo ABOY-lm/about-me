@@ -68,6 +68,12 @@ Bold editorial, Bento-Grid, Gradient & Glass.
   Legende, Gesamtzahl und Zeitraum.
 - `cat links` — Link zu `github.com/ABOY-lm`.
 
+## Layout (Ergänzung 29.11.2026)
+
+Zwei Spalten: Terminal (Chips, Eingabe, Ausgabe) links, „about me"-Karte mit Avatar,
+Name und Kurztext oben rechts. Unter 860 px wird die Karte über das Terminal gestellt.
+Die Eingabezeile ist sichtbar umrandet und erhält beim Laden den Fokus.
+
 ## Command-Mode (Ergänzung 29.11.2026)
 
 - Oben klickbare Chips und eine Eingabezeile `visitor@about-me:~$`.
