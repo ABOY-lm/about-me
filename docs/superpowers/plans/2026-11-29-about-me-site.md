@@ -19,7 +19,7 @@
 - Heatmap: letzte 371 Tage, 53 Wochen × 7 Tage, aufsteigend nach Datum sortiert.
 - Heatmap-Stufen: 0 → 0; 1–3 → 1; 4–8 → 2; 9–19 → 3; ≥ 20 → 4.
 - Fehlende Repo-Beschreibung → „—".
-- Bei Fetch-Fehler: deutscher Hinweis im betroffenen Bereich, kein leerer Bereich.
+- Bei Fetch-Fehler: englischer Hinweis im betroffenen Bereich, kein leerer Bereich.
 - Keine externen JS/CSS-Dateien, kein Framework, kein Build, kein Tracking, kein Token im Browser.
 - `prefers-reduced-motion: reduce` deaktiviert Cursor-Blinken und Sektions-Animation.
 - Öffentliches Repo `ABOY-lm/about-me`, **kein** GitHub Pages.
@@ -30,7 +30,7 @@
 - **Private Repos:** dürfen nie gerendert werden — Test filtert in Task 3 explizit auf `visibility === "public"`.
 - **Falscher Account:** alte `ABOYrbx`-URLs dürfen nicht vorkommen — `grep -r ABOYrbx` in Task 4.
 - **Heatmap-Leerlauf:** 0 Contributions darf keine Grün-Stufe erzeugen — Stufenfunktion in Task 3 direkt geprüft.
-- **API-Ausfall:** wenn ein Fetch scheitert, muss eine deutsche Fehlermeldung erscheinen — Browsercheck in Task 3.
+- **API-Ausfall:** wenn ein Fetch scheitert, muss eine englische Fehlermeldung erscheinen — Browsercheck in Task 3.
 - **Offline-Avatar:** Bild-Fallback `AB` muss greifen — Browsercheck in Task 3.
 - **Reduced Motion / Mobile:** Animationen abgeschaltet, Tabellen und Heatmap scrollbar ohne Seitenbruch — Browsercheck in Task 2.
 
@@ -116,7 +116,7 @@ Expected: `0,1,1,2,2,3,3,4,4`, `1`, `53 true <zahl> 4`
 
 - [ ] **Step 4: Schreibe den DOM-Teil**
 
-Zwei `fetch`-Aufrufe beim Laden: Repos-Endpoint und Contributions-Endpoint. Bei Erfolg Repos als Tabelle rendern (Name als `<a href>`, Sprache, Beschreibung „—" bei null, „fork" bei `fork`), Heatmap mit 53 Spalten und `title` = Datum + „N Contributions", Monatsmarkierungen, Legende, Zusammenfassung (total, Zeitraum). Bei Fehlern `data-state="error"` setzen und deutschen Hinweis schreiben. Alle Inhalte per `textContent`/`createElement` einfügen.
+Zwei `fetch`-Aufrufe beim Laden: Repos-Endpoint und Contributions-Endpoint. Bei Erfolg Repos als Tabelle rendern (Name als `<a href>`, Sprache, Beschreibung „—" bei null, „fork" bei `fork`), Heatmap mit 53 Spalten und `title` = Datum + „N Contributions", Monatsmarkierungen, Legende, Zusammenfassung (total, Zeitraum). Bei Fehlern `data-state="error"` setzen und englischen Hinweis schreiben. Alle Inhalte per `textContent`/`createElement` einfügen.
 
 - [ ] **Step 5: Browsercheck**
 

@@ -1,36 +1,36 @@
 # about-me
 
-Eine kleine statische About-Me-Seite für **ABOY** (`github.com/ABOY-lm`) im Terminal-Look.
-Repos und Contribution-Heatmap werden beim Laden **live** geholt — es gibt keine eingebackenen
-Daten und keinen Build-Schritt.
+A small static about-me page for **ABOY** (`github.com/ABOY-lm`) in a terminal look.
+Repos and the contribution heatmap are fetched **live** on load — there is no baked-in
+data and no build step.
 
-## Dateien
+## Files
 
-- `index.html` — Struktur und Inhalte
-- `styles.css` — Terminal-Theme, Responsive-Layout, Reduced Motion
-- `script.js` — Live-Fetch und Rendering
+- `index.html` — structure and content
+- `styles.css` — terminal theme, responsive layout, reduced motion
+- `script.js` — live fetch and rendering
 
-## Lokal starten
+## Run locally
 
-Die Seite braucht einen lokalen Server, damit der Browser die API-Anfragen erlaubt:
+The page needs a local server so the browser allows the API requests:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Dann `http://localhost:8000` öffnen. `index.html` direkt per `file://` zu öffnen kann je nach
-Browser an CORS scheitern.
+Then open `http://localhost:8000`. Opening `index.html` directly via `file://` may fail
+with CORS depending on the browser.
 
-## Live-Daten
+## Live data
 
 - Repos: `https://api.github.com/users/ABOY-lm/repos?per_page=100&type=owner&sort=updated`
 - Contributions: `https://github-contributions-api.jogruber.de/v4/ABOY-lm`
 
-Ohne GitHub-Token gilt für die REST-API ein Limit von 60 Anfragen pro Stunde. Die Seite
-macht pro Aufruf genau eine Repo-Anfrage. Nur Repos mit `visibility: public` werden gezeigt.
-Fällt eine API aus, erscheint eine deutsche Fehlermeldung im jeweiligen Abschnitt.
+Without a GitHub token the REST API allows 60 requests per hour. The page makes exactly
+one repo request per load. Only repos with `visibility: public` are shown. If an API
+fails, an error message appears in the affected section.
 
 ## Hosting
 
-Dieses Repo ist öffentlich, es ist **kein** GitHub Pages eingerichtet. Die Dateien können
-unverändert auf einen beliebigen statischen Hoster oder einen eigenen Server kopiert werden.
+This repo is public; **GitHub Pages is not enabled**. The files can be copied unchanged
+to any static host or your own server.

@@ -63,7 +63,7 @@ function renderRepos(repos) {
   const table = el("table");
   const head = el("thead");
   const headRow = el("tr");
-  ["Repo", "Sprache", "Beschreibung"].forEach(function (label) {
+  ["Repo", "Language", "Description"].forEach(function (label) {
     headRow.appendChild(el("th", "", label));
   });
   head.appendChild(headRow);
@@ -94,7 +94,7 @@ function monthLabels(weeks) {
   let previous = "";
   weeks.forEach(function (week) {
     const date = new Date(week[0].date + "T00:00:00Z");
-    const month = date.toLocaleString("de-DE", { month: "short", timeZone: "UTC" });
+    const month = date.toLocaleString("en-US", { month: "short", timeZone: "UTC" });
     labels.push(month === previous ? "" : month);
     previous = month;
   });
@@ -109,7 +109,7 @@ function renderContributions(result) {
   clearState(heatmap);
   clearState(legend);
 
-  summary.textContent = result.total + " Contributions · " + result.from + " bis " + result.to;
+  summary.textContent = result.total + " contributions · " + result.from + " to " + result.to;
 
   const months = el("div", "month-row");
   monthLabels(result.weeks).forEach(function (label) {
@@ -121,15 +121,15 @@ function renderContributions(result) {
   result.weeks.forEach(function (week) {
     week.forEach(function (day) {
       const cell = el("div", "cell lvl-" + contributionLevel(day.count));
-      cell.title = day.date + " — " + day.count + " Contributions";
+      cell.title = day.date + " — " + day.count + " contributions";
       grid.appendChild(cell);
     });
   });
   heatmap.appendChild(grid);
 
-  legend.appendChild(el("span", "", "weniger"));
+  legend.appendChild(el("span", "", "less"));
   for (let i = 0; i <= 4; i += 1) legend.appendChild(el("span", "cell lvl-" + i));
-  legend.appendChild(el("span", "", "mehr"));
+  legend.appendChild(el("span", "", "more"));
 }
 
 async function loadRepos() {
@@ -139,7 +139,7 @@ async function loadRepos() {
     if (!response.ok) throw new Error("HTTP " + response.status);
     renderRepos(publicRepos(await response.json()));
   } catch (error) {
-    showError(box, "Repos konnten nicht geladen werden: " + error.message);
+    showError(box, "Could not load repos: " + error.message);
   }
 }
 
@@ -152,8 +152,8 @@ async function loadContributions() {
     const data = await response.json();
     renderContributions(buildWeeks(data.contributions, new Date()));
   } catch (error) {
-    showError(summary, "Contributions konnten nicht geladen werden: " + error.message);
-    showError(heatmap, "Keine Heatmap verfügbar.");
+    showError(summary, "Could not load contributions: " + error.message);
+    showError(heatmap, "Heatmap unavailable.");
   }
 }
 
