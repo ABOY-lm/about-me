@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About me — ABOY (@ABOY-lm). Entwickler für Smart Home, 3D-Druck, AI-Agenten und Cross-Platform-Apps.">
+  <title>ABOY — about me</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="terminal" id="about-me">
+    <header class="hero">
+      <div class="avatar">
+        <img src="https://avatars.githubusercontent.com/u/141421787?v=4" alt="ABOY" onerror="this.hidden=true;document.getElementById('avatar-fallback').hidden=false">
+        <span id="avatar-fallback" class="avatar-fallback" hidden>AB</span>
+      </div>
+      <div class="hero-text">
+        <p class="prompt"><span class="user">visitor@about-me</span>:~$ <span class="cmd">whoami</span></p>
+        <h1>ABOY</h1>
+        <p class="muted">@ABOY-lm · Entwickler · self-hosted everything</p>
+      </div>
+    </header>
+
+    <nav class="commands" aria-label="Abschnitte">
+      <a href="#whoami">whoami</a>
+      <a href="#bio">cat bio.txt</a>
+      <a href="#interests">ls interests/</a>
+      <a href="#repos">ls repos/</a>
+      <a href="#contributions">cat contributions.txt</a>
+      <a href="#links">cat links</a>
+    </nav>
+
+    <main>
+      <section id="whoami">
+        <h2><span class="prompt-sign">$</span> whoami</h2>
+        <p>Ich bin ABOY — ich baue Software und kleine Systeme für den Alltag: Dashboards fürs Zuhause, Apps fürs Handy und Werkzeuge, die mir selbst die Arbeit abnehmen. Meistens selbst gehostet, immer mit Spaß am Ausprobieren.</p>
+      </section>
+
+      <section id="bio">
+        <h2><span class="prompt-sign">$</span> cat bio.txt</h2>
+        <blockquote>most of the code you find here is made by ai ;)</blockquote>
+        <p>Das steht so auf meinem GitHub-Profil und ist ehrlich: Ich nutze KI-Agenten als Werkzeug, um Ideen schnell umzusetzen. Entscheiden, auswählen und verantworten tue trotzdem ich.</p>
+        <p>Was mich reizt, ist die Kette vom Problem zur Lösung — vom Sensor im Wohnzimmer über ein Dashboard bis zur App am Handy. Ich dokumentiere, was ich baue, und teile es öffentlich, damit andere es weiterverwenden können.</p>
+      </section>
+
+      <section id="interests">
+        <h2><span class="prompt-sign">$</span> ls interests/</h2>
+        <ul class="interest-list">
+          <li><span class="tag">01</span> Home Assistant &amp; Smart Home</li>
+          <li><span class="tag">02</span> 3D-Druck (Bambu Lab, Print-Farm)</li>
+          <li><span class="tag">03</span> AI-Agenten &amp; Developer-Tooling</li>
+          <li><span class="tag">04</span> Cross-Platform-Apps mit Swift</li>
+          <li><span class="tag">05</span> Self-Hosting auf Proxmox &amp; umbrelOS</li>
+        </ul>
+      </section>
+
+      <section id="repos">
+        <h2><span class="prompt-sign">$</span> ls repos/</h2>
+        <p class="muted">Öffentliche Repos, live von GitHub geladen.</p>
+        <div id="repo-table" class="repo-table" data-state="loading"><p data-state="loading">lädt …</p></div>
+      </section>
+
+      <section id="contributions">
+        <h2><span class="prompt-sign">$</span> cat contributions.txt</h2>
+        <p id="contrib-summary" class="contrib-summary" data-state="loading">lädt …</p>
+        <div class="heatmap-scroll" id="heatmap" data-state="loading"><p data-state="loading">lädt …</p></div>
+        <div id="heatmap-legend" class="heatmap-legend"></div>
+      </section>
+
+      <section id="links">
+        <h2><span class="prompt-sign">$</span> cat links</h2>
+        <p>GitHub: <a href="https://github.com/ABOY-lm" target="_blank" rel="noopener noreferrer">github.com/ABOY-lm</a></p>
+      </section>
+    </main>
+
+    <footer>
+      <p><span class="user">visitor@about-me</span>:~$ <span class="cursor">▊</span></p>
+      <p class="muted">Made with ☕ &amp; AI · <a href="https://github.com/ABOY-lm" target="_blank" rel="noopener noreferrer">github.com/ABOY-lm</a></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
