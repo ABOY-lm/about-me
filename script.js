@@ -310,5 +310,4 @@ document.addEventListener("keydown", function (event) {
   }
 });
 
-runCommand("whoami");
 input.focus();
