@@ -275,5 +275,40 @@ input.addEventListener("keydown", function (event) {
   }
 });
 
+document.addEventListener("keydown", function (event) {
+  if (event.target === input) return;
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+  const targetTag = event.target && (event.target.tagName || event.target.tag);
+  if (targetTag === "BUTTON" || targetTag === "button") {
+    if (event.key === "Enter" || event.key === " ") return;
+  }
+
+  if (event.key.length === 1) {
+    event.preventDefault();
+    input.value += event.key;
+    input.focus();
+    if (input.setSelectionRange) input.setSelectionRange(input.value.length, input.value.length);
+    return;
+  }
+  if (event.key === "Backspace") {
+    event.preventDefault();
+    input.value = input.value.slice(0, -1);
+    input.focus();
+    return;
+  }
+  if (event.key === "Enter") {
+    event.preventDefault();
+    runCommand(input.value);
+    input.value = "";
+    return;
+  }
+  if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    event.preventDefault();
+    navigateHistory(event.key === "ArrowUp" ? -1 : 1);
+    input.focus();
+  }
+});
+
 runCommand("whoami");
 input.focus();

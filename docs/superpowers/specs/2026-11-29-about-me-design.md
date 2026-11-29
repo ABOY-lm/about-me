@@ -79,6 +79,7 @@ Die Eingabezeile ist sichtbar umrandet und erhält beim Laden den Fokus.
 - Oben klickbare Chips und eine Eingabezeile `visitor@about-me:~$`.
 - Befehle: `whoami`, `bio`, `interests`, `repos`, `contributions`, `links`, `help`, `clear`.
 - Enter führt den Befehl aus, Pfeil-hoch/runter blättert durch die History; Chips lösen denselben Befehl aus.
+- Tippen funktioniert ohne vorherigen Klick: ein globaler Keydown-Handler leitet Zeichen, Backspace, Enter und Pfeiltasten an das Eingabefeld weiter, solange kein Modifier gedrückt ist und kein Button fokussiert ist.
 - Die Ausgabe zeigt nur den gewählten Befehl, jeweils mit Echo der Eingabe.
 - `help` listet alle Befehle, `clear` leert die Ausgabe, unbekannte Befehle zeigen `command not found: xyz — try help`.
 - `repos` und `contributions` werden beim ersten Aufruf live geholt und im Speicher gehalten; Lade- und Fehlerzustände erscheinen in der Ausgabe.
