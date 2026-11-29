@@ -39,6 +39,26 @@ function buildWeeks(entries, today) {
 
 // DOM
 
+const COMMANDS = ["whoami", "bio", "interests", "repos", "contributions", "links", "help", "clear"];
+const COMMAND_HELP = {
+  whoami: "Who I am",
+  bio: "Short bio and how I work",
+  interests: "What I care about",
+  repos: "Public GitHub repositories (live)",
+  contributions: "Contribution heatmap (live)",
+  links: "Where to find me",
+  help: "List these commands",
+  clear: "Clear the screen"
+};
+
+const output = document.getElementById("output");
+const input = document.getElementById("command-input");
+const chips = document.getElementById("command-chips");
+const chipButtons = Array.from(chips.children);
+const cache = { repos: null, contributions: null };
+const history = [];
+let historyIndex = 0;
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -47,19 +67,44 @@ function el(tag, className, text) {
 }
 
 function clearState(node) {
-  node.removeAttribute("data-state");
   node.replaceChildren();
 }
 
 function showError(node, message) {
-  node.setAttribute("data-state", "error");
-  node.replaceChildren(el("p", "", message));
+  node.appendChild(el("p", "error", message));
 }
 
-function renderRepos(repos) {
-  const box = document.getElementById("repo-table");
-  clearState(box);
+function echo(command, target) {
+  const line = el("p", "echo");
+  line.appendChild(el("span", "user", "visitor@about-me:~$ "));
+  line.appendChild(el("span", "cmd", command));
+  target.appendChild(line);
+}
 
+function setActive(command) {
+  chipButtons.forEach(function (button) {
+    if (button.getAttribute("data-command") === command) button.setAttribute("data-active", "true");
+    else button.removeAttribute("data-active");
+  });
+}
+
+function renderHelp(target) {
+  const list = el("div", "help-list");
+  COMMANDS.forEach(function (command) {
+    const row = el("div", "help-row");
+    row.appendChild(el("span", "help-cmd", command));
+    row.appendChild(el("span", "help-desc", COMMAND_HELP[command]));
+    list.appendChild(row);
+  });
+  target.appendChild(list);
+}
+
+function renderTemplate(name, target) {
+  const template = document.getElementById("tpl-" + name);
+  target.appendChild(template.content.cloneNode(true));
+}
+
+function renderRepos(target, repos) {
   const table = el("table");
   const head = el("thead");
   const headRow = el("tr");
@@ -86,7 +131,7 @@ function renderRepos(repos) {
 
   table.appendChild(head);
   table.appendChild(body);
-  box.appendChild(table);
+  target.appendChild(table);
 }
 
 function monthLabels(weeks) {
@@ -101,21 +146,15 @@ function monthLabels(weeks) {
   return labels;
 }
 
-function renderContributions(result) {
-  const summary = document.getElementById("contrib-summary");
-  const heatmap = document.getElementById("heatmap");
-  const legend = document.getElementById("heatmap-legend");
-  clearState(summary);
-  clearState(heatmap);
-  clearState(legend);
+function renderContributions(target, result) {
+  target.appendChild(el("p", "contrib-summary", result.total + " contributions · " + result.from + " to " + result.to));
 
-  summary.textContent = result.total + " contributions · " + result.from + " to " + result.to;
-
+  const scroll = el("div", "heatmap-scroll");
   const months = el("div", "month-row");
   monthLabels(result.weeks).forEach(function (label) {
     months.appendChild(el("span", "month-label", label));
   });
-  heatmap.appendChild(months);
+  scroll.appendChild(months);
 
   const grid = el("div", "heatmap-grid");
   result.weeks.forEach(function (week) {
@@ -125,37 +164,107 @@ function renderContributions(result) {
       grid.appendChild(cell);
     });
   });
-  heatmap.appendChild(grid);
+  scroll.appendChild(grid);
+  target.appendChild(scroll);
 
+  const legend = el("div", "heatmap-legend");
   legend.appendChild(el("span", "", "less"));
   for (let i = 0; i <= 4; i += 1) legend.appendChild(el("span", "cell lvl-" + i));
   legend.appendChild(el("span", "", "more"));
+  target.appendChild(legend);
+}
+
+async function fetchJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  return response.json();
 }
 
 async function loadRepos() {
-  const box = document.getElementById("repo-table");
-  try {
-    const response = await fetch(REPOS_URL);
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    renderRepos(publicRepos(await response.json()));
-  } catch (error) {
-    showError(box, "Could not load repos: " + error.message);
-  }
+  if (!cache.repos) cache.repos = publicRepos(await fetchJson(REPOS_URL));
+  return cache.repos;
 }
 
 async function loadContributions() {
-  const summary = document.getElementById("contrib-summary");
-  const heatmap = document.getElementById("heatmap");
-  try {
-    const response = await fetch(CONTRIBUTIONS_URL);
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    const data = await response.json();
-    renderContributions(buildWeeks(data.contributions, new Date()));
-  } catch (error) {
-    showError(summary, "Could not load contributions: " + error.message);
-    showError(heatmap, "Heatmap unavailable.");
+  if (!cache.contributions) {
+    const data = await fetchJson(CONTRIBUTIONS_URL);
+    cache.contributions = buildWeeks(data.contributions, new Date());
   }
+  return cache.contributions;
 }
 
-loadRepos();
-loadContributions();
+async function runCommand(raw) {
+  const command = String(raw || "").trim().toLowerCase();
+  if (!command) return;
+
+  history.push(command);
+  historyIndex = history.length;
+  clearState(output);
+
+  if (command === "clear") {
+    setActive("");
+    return;
+  }
+
+  setActive(command);
+  echo(command, output);
+
+  if (command === "help") {
+    renderHelp(output);
+    return;
+  }
+  if (["whoami", "bio", "interests", "links"].includes(command)) {
+    renderTemplate(command, output);
+    return;
+  }
+  if (command === "repos") {
+    output.appendChild(el("p", "muted", "loading …"));
+    try {
+      renderRepos(output, await loadRepos());
+    } catch (error) {
+      showError(output, "Could not load repos: " + error.message);
+    }
+    return;
+  }
+  if (command === "contributions") {
+    output.appendChild(el("p", "muted", "loading …"));
+    try {
+      renderContributions(output, await loadContributions());
+    } catch (error) {
+      showError(output, "Could not load contributions: " + error.message);
+    }
+    return;
+  }
+
+  showError(output, "command not found: " + command + " — try help");
+}
+
+function navigateHistory(step) {
+  if (!history.length) return;
+  historyIndex = Math.max(0, Math.min(history.length, historyIndex + step));
+  input.value = history[historyIndex] || "";
+}
+
+chipButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const command = button.getAttribute("data-command");
+    input.value = command;
+    input.focus();
+    runCommand(command);
+  });
+});
+
+input.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    runCommand(input.value);
+    input.value = "";
+  } else if (event.key === "ArrowUp") {
+    event.preventDefault();
+    navigateHistory(-1);
+  } else if (event.key === "ArrowDown") {
+    event.preventDefault();
+    navigateHistory(1);
+  }
+});
+
+runCommand("whoami");

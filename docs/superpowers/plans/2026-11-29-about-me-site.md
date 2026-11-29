@@ -181,3 +181,37 @@ Expected: `private: false`, `about-me`, Dateien `README.md`, `index.html`, `scri
 
 Run: `gh api repos/ABOY-lm/about-me --jq '.has_pages'`
 Expected: `false`
+
+---
+
+### Task 6: Interaktiver Command-Modus
+
+**Files:**
+- Modify: `index.html`, `styles.css`, `script.js`
+- Modify: `docs/superpowers/specs/2026-11-29-about-me-design.md`
+
+**Interfaces:**
+- Consumes: `REPOS_URL`, `CONTRIBUTIONS_URL`, `contributionLevel`, `publicRepos`, `buildWeeks`, `el` aus Task 3.
+- Produces: `#command-chips`, `#command-input`, `#output`; `runCommand(raw)`; `COMMANDS`; `clear` / `help` / unbekannte Befehle.
+
+- [ ] **Step 1: Roten Test laufen lassen**
+
+Run: `grep -q 'id="command-input"' index.html && grep -q 'function runCommand' script.js && echo OK`
+Expected: Fehlschlag (vorher nicht vorhanden).
+
+- [ ] **Step 2: HTML umbauen**
+
+Hero bleibt. `#command-chips` mit Buttons `data-command` für whoami, bio, interests, repos, contributions, links, help, clear. Prompt-Zeile mit `<input id="command-input">`. `<main id="output">` als Ausgabebereich. Statische Inhalte in `<template id="tpl-whoami">`, `tpl-bio`, `tpl-interests`, `tpl-links`. Footer bleibt.
+
+- [ ] **Step 3: Command-Logik ergänzen**
+
+`COMMANDS`, `runCommand(raw)`, Cache für Repos/Contributions, `renderHelp`, `renderRepos(target, repos)`, `renderContributions(target, result)`, Chip-Klicks, Enter und Pfeil-hoch/runter für History. `clear` leert, unbekannte Befehle zeigen `command not found: xyz`.
+
+- [ ] **Step 4: CSS ergänzen**
+
+Chips, Prompt-Eingabe, Ausgabebereich, Help-Liste,Fehlerzeile. Reduced-Motion-Regel bleibt global.
+
+- [ ] **Step 5: Grüne Verifikation**
+
+Run: grep-Check aus Step 1 plus `node --check script.js`, Pure-Function-Test und DOM-Stub-Test mit echten Live-Fetches (`repos`, `contributions`, `help`, unbekannter Befehl).
+Expected: alle grün, 0 Fehler.

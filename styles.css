@@ -73,25 +73,58 @@ a:hover { color: #fff; }
   border-bottom: 1px solid var(--border);
 }
 
-.commands a {
+.commands button {
   color: var(--muted);
-  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.25rem 0.6rem;
+  font: inherit;
   font-size: 0.85rem;
+  cursor: pointer;
 }
-.commands a::before { content: "$ "; color: var(--text); }
-.commands a:hover { color: var(--accent); }
+.commands button::before { content: "$ "; color: var(--text); }
+.commands button:hover { color: var(--accent); border-color: var(--muted); }
+.commands button[data-active="true"] {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.commands button[data-active="true"]::before { color: var(--bg); }
 
-section {
-  padding: 1.3rem 0;
-  border-bottom: 1px dashed var(--border);
-  animation: appear 0.35s ease both;
+.prompt-line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 1rem 0 0.5rem;
 }
-section:nth-of-type(1) { animation-delay: 0.05s; }
-section:nth-of-type(2) { animation-delay: 0.1s; }
-section:nth-of-type(3) { animation-delay: 0.15s; }
-section:nth-of-type(4) { animation-delay: 0.2s; }
-section:nth-of-type(5) { animation-delay: 0.25s; }
-section:nth-of-type(6) { animation-delay: 0.3s; }
+#command-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--accent);
+  font: inherit;
+  caret-color: var(--accent);
+}
+#command-input::placeholder { color: var(--muted); opacity: 0.7; }
+.commands button:focus-visible,
+#command-input:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+.output {
+  min-height: 240px;
+  padding: 0.8rem 0 1.5rem;
+  border-bottom: 1px dashed var(--border);
+  animation: appear 0.25s ease both;
+}
+.output .echo { margin: 0 0 0.6rem; }
+.output .error { color: var(--error); }
+
+.help-list { display: grid; gap: 0.25rem; max-width: 560px; }
+.help-row { display: grid; grid-template-columns: 11rem 1fr; gap: 0.75rem; }
+.help-cmd { color: var(--accent); }
+.help-desc { color: var(--muted); }
 
 h2 {
   margin: 0 0 0.7rem;
@@ -184,6 +217,7 @@ footer p { margin: 0.25rem 0; }
   .avatar img, .avatar-fallback { width: 56px; height: 56px; font-size: 1.2rem; }
   .hero h1 { font-size: 1.8rem; }
   .commands { gap: 0.4rem 0.9rem; }
+  .help-row { grid-template-columns: 1fr; gap: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

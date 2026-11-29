@@ -68,6 +68,16 @@ Bold editorial, Bento-Grid, Gradient & Glass.
   Legende, Gesamtzahl und Zeitraum.
 - `cat links` — Link zu `github.com/ABOY-lm`.
 
+## Command-Mode (Ergänzung 29.11.2026)
+
+- Oben klickbare Chips und eine Eingabezeile `visitor@about-me:~$`.
+- Befehle: `whoami`, `bio`, `interests`, `repos`, `contributions`, `links`, `help`, `clear`.
+- Enter führt den Befehl aus, Pfeil-hoch/runter blättert durch die History; Chips lösen denselben Befehl aus.
+- Die Ausgabe zeigt nur den gewählten Befehl, jeweils mit Echo der Eingabe.
+- `help` listet alle Befehle, `clear` leert die Ausgabe, unbekannte Befehle zeigen `command not found: xyz — try help`.
+- `repos` und `contributions` werden beim ersten Aufruf live geholt und im Speicher gehalten; Lade- und Fehlerzustände erscheinen in der Ausgabe.
+- Statische Inhalte liegen in `<template>`-Elementen und werden per `cloneNode` eingefügt (kein `innerHTML`).
+
 ## Entscheidungen des Builders
 
 - Heatmap-Stufen: 0 → 0; 1–3 → 1; 4–8 → 2; 9–19 → 3; ≥ 20 → 4.

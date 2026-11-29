@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="About me — ABOY (@ABOY-lm). Developer for smart home, 3D printing, AI agents and cross-platform apps.">
+  <meta name="description" content="About me — ABOY (@ABOY-lm). Developer for smart home, 3D printing, AI agents and cross-platform apps. Still in school.(👎)">
   <title>ABOY — about me</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -21,63 +21,55 @@
       </div>
     </header>
 
-    <nav class="commands" aria-label="Sections">
-      <a href="#whoami">whoami</a>
-      <a href="#bio">cat bio.txt</a>
-      <a href="#interests">ls interests/</a>
-      <a href="#repos">ls repos/</a>
-      <a href="#contributions">cat contributions.txt</a>
-      <a href="#links">cat links</a>
+    <nav class="commands" id="command-chips" aria-label="Commands">
+      <button type="button" data-command="whoami">whoami</button>
+      <button type="button" data-command="bio">cat bio.txt</button>
+      <button type="button" data-command="interests">ls interests/</button>
+      <button type="button" data-command="repos">ls repos/</button>
+      <button type="button" data-command="contributions">cat contributions.txt</button>
+      <button type="button" data-command="links">cat links</button>
+      <button type="button" data-command="help">help</button>
+      <button type="button" data-command="clear">clear</button>
     </nav>
 
-    <main>
-      <section id="whoami">
-        <h2><span class="prompt-sign">$</span> whoami</h2>
-        <p>I'm ABOY — I build software and small systems for everyday life: dashboards for the home, apps for the phone, and tools that take work off my own plate. Mostly self-hosted, always with a love for tinkering.</p>
-      </section>
+    <div class="prompt-line">
+      <label for="command-input"><span class="user">visitor@about-me</span>:~$</label>
+      <input id="command-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a command, or pick one above">
+      <span class="cursor" aria-hidden="true">▊</span>
+    </div>
 
-      <section id="bio">
-        <h2><span class="prompt-sign">$</span> cat bio.txt</h2>
-        <blockquote>most of the code you find here is made by ai ;)</blockquote>
-        <p>That's what my GitHub profile says, and it's honest: I use AI agents as a tool to turn ideas into working code quickly. The deciding, choosing and owning is still mine.</p>
-        <p>What I enjoy is the chain from problem to solution — from a sensor in the living room through a dashboard to an app on your phone. I document what I build and share it publicly so others can reuse it.</p>
-      </section>
-
-      <section id="interests">
-        <h2><span class="prompt-sign">$</span> ls interests/</h2>
-        <ul class="interest-list">
-          <li><span class="tag">01</span> Home Assistant &amp; smart home</li>
-          <li><span class="tag">02</span> 3D printing (Bambu Lab, print farm)</li>
-          <li><span class="tag">03</span> AI agents &amp; developer tooling</li>
-          <li><span class="tag">04</span> Cross-platform apps with Swift</li>
-          <li><span class="tag">05</span> Self-hosting on Proxmox &amp; umbrelOS</li>
-        </ul>
-      </section>
-
-      <section id="repos">
-        <h2><span class="prompt-sign">$</span> ls repos/</h2>
-        <p class="muted">Public repositories, fetched live from GitHub.</p>
-        <div id="repo-table" class="repo-table" data-state="loading"><p data-state="loading">loading …</p></div>
-      </section>
-
-      <section id="contributions">
-        <h2><span class="prompt-sign">$</span> cat contributions.txt</h2>
-        <p id="contrib-summary" class="contrib-summary" data-state="loading">loading …</p>
-        <div class="heatmap-scroll" id="heatmap" data-state="loading"><p data-state="loading">loading …</p></div>
-        <div id="heatmap-legend" class="heatmap-legend"></div>
-      </section>
-
-      <section id="links">
-        <h2><span class="prompt-sign">$</span> cat links</h2>
-        <p>GitHub: <a href="https://github.com/ABOY-lm" target="_blank" rel="noopener noreferrer">github.com/ABOY-lm</a></p>
-      </section>
+    <main id="output" class="output" aria-live="polite">
+      <p class="muted">Type <code>help</code> to list the available commands.</p>
     </main>
 
     <footer>
-      <p><span class="user">visitor@about-me</span>:~$ <span class="cursor">▊</span></p>
       <p class="muted">Made with ☕ &amp; AI · <a href="https://github.com/ABOY-lm" target="_blank" rel="noopener noreferrer">github.com/ABOY-lm</a></p>
     </footer>
   </div>
+
+  <template id="tpl-whoami">
+    <p>I'm ABOY — I build software and small systems for everyday life: dashboards for the home, apps for the phone, and tools that take work off my own plate. Mostly self-hosted, always with a love for tinkering.</p>
+  </template>
+
+  <template id="tpl-bio">
+    <blockquote>most of the code you find here is made by ai ;)</blockquote>
+    <p>That's what my GitHub profile says, and it's honest: I use AI agents as a tool to turn ideas into working code quickly. The deciding, choosing and owning is still mine.</p>
+    <p>What I enjoy is the chain from problem to solution — from a sensor in the living room through a dashboard to an app on your phone. I document what I build and share it publicly so others can reuse it.</p>
+  </template>
+
+  <template id="tpl-interests">
+    <ul class="interest-list">
+      <li><span class="tag">01</span> Home Assistant &amp; smart home</li>
+      <li><span class="tag">02</span> 3D printing (Bambu Lab, print farm)</li>
+      <li><span class="tag">03</span> AI agents &amp; developer tooling</li>
+      <li><span class="tag">04</span> Cross-platform apps with Swift</li>
+      <li><span class="tag">05</span> Self-hosting on Proxmox &amp; umbrelOS</li>
+    </ul>
+  </template>
+
+  <template id="tpl-links">
+    <p>GitHub: <a href="https://github.com/ABOY-lm" target="_blank" rel="noopener noreferrer">github.com/ABOY-lm</a></p>
+  </template>
 
   <script src="script.js"></script>
 </body>
